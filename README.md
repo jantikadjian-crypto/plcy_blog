@@ -60,6 +60,28 @@ pages and every content/upload API route; sessions are a signed, httpOnly,
   # or an rsync/scp of the build output to your host
   ```
 
+## Deploy to Vercel (public site, author-locally model)
+
+The public blog runs great on Vercel. You author posts **locally**, commit, and
+push — Vercel rebuilds automatically. (The `/admin` studio writes to the
+filesystem, which is read-only on serverless, so saving happens locally, not on
+the deployed site.)
+
+1. Push this repo to GitHub (done: `jantikadjian-crypto/plcy_blog`).
+2. On [vercel.com](https://vercel.com): **Add New → Project → Import** the repo.
+   Vercel auto-detects Next.js — no build config needed.
+3. Set **Environment Variables** (Project → Settings → Environment Variables):
+   - `BLOG_ADMIN_PASSWORD` — studio password.
+   - `NEXT_PUBLIC_SITE_URL` — your production URL. After the first deploy, set it
+     to the assigned `*.vercel.app` URL (or a custom domain) and redeploy so
+     canonical/OG/sitemap URLs are correct.
+4. **Deploy.** To publish new posts: write locally (`npm run dev` → `/admin`),
+   commit the changed files in `content/posts/` (and any `public/uploads/`), and
+   push — Vercel rebuilds and the post goes live.
+
+> `next.config.mjs` uses `outputFileTracingIncludes` to ship `content/posts` with
+> the serverless functions, so search and the read APIs work in production.
+
 ## Configuration
 
 Edit `lib/site.js` for the site name, tagline, socials, and public URL. In
