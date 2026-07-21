@@ -6,6 +6,12 @@ layout). Sibling to `plcy_docs_portal`, sharing its brand and design language.
 
 ## Quick start
 
+**Easiest (Windows):** double-click **`start-blog.cmd`** — it installs
+dependencies on first run, starts the server, and opens your browser. Close the
+window to stop it.
+
+**Or from a terminal:**
+
 ```bash
 npm install
 npm run dev
@@ -14,7 +20,7 @@ npm run dev
 Then open:
 
 - **Public blog** → http://localhost:3001
-- **Writing studio** → http://localhost:3001/admin
+- **Writing studio** → http://localhost:3001/admin  (password: `plcy-admin`)
 
 Click **New post**, write, drop in images and video, fill the SEO panel, and hit
 **Publish**. Posts are saved as JSON under `content/posts/`.
